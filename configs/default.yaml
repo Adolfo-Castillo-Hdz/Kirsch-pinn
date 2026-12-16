@@ -1,0 +1,34 @@
+seed: 42
+
+physics:
+  a_tilde: 1.0                  # Radio adimensional del agujero (r = a/a = 1)
+  L_tilde: 4.0                  # Semilado adimensional del cuarto de placa (L/a = 4)
+  E_tilde: 1.0                  # Módulo de Young adimensional
+  T_tilde: 1.0                  # Tensión remota uniaxial adimensional
+  nu: 0.3                       # Coeficiente de Poisson (único parámetro físico libre)
+  outer_bc_mode: "kirsch_exact" # "kirsch_exact" (validación Kt=3) | "finite_plate" (anexo)
+
+sampling:
+  n_interior: 4000              # Puntos de colocación en \tilde{\Omega}
+  n_hole: 500                   # Puntos en \Gamma_hole (alta resolución donde ocurre Kt)
+  n_sym_x: 400                  # Puntos en \Gamma_{sym,x}
+  n_sym_y: 400                  # Puntos en \Gamma_{sym,y}
+  n_right: 400                  # Puntos en \Gamma_right
+  n_top: 400                    # Puntos en \Gamma_top
+  eval_grid_n: 200              # Malla 200x200 para ground truth y evaluación L2
+
+model:
+  hidden_layers: 4
+  hidden_units: 50
+  activation: "tanh"            # C^\infty requerido para segundas derivadas no nulas
+
+training:
+  adam_epochs: 4000
+  adam_lr: 1.0e-3
+  lbfgs_max_iter: 1500
+  weights:
+    pde: 1.0
+    hole: 10.0
+    sym: 10.0
+    outer: 10.0
+
